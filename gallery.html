@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Visual Recipe - 갤러리</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <header>
+        <nav class="glass-nav">
+            <a href="index.html" class="logo">🍳 VisualRecipe<span>AI</span></a>
+            <div class="nav-links">
+                <a href="index.html">레시피 생성</a>
+                <a href="gallery.html" class="active">레시피 갤러리</a>
+            </div>
+            <div class="theme-switcher">
+                <button class="theme-btn" data-theme="dark" title="다크 모드">🌙</button>
+                <button class="theme-btn" data-theme="light" title="라이트 모드">☀️</button>
+                <button class="theme-btn" data-theme="warm" title="웜톤 모드">🍂</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="hero-section">
+            <h1 class="bounce-in">시각적 레시피 아트 갤러리</h1>
+            <p class="fade-in">다른 사람들이 렌더링한 맛있는 레시피들의 컬렉션을 둘러보세요.</p>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid">
+            <!-- Loading state -->
+            <div id="galleryLoader" class="loader" style="grid-column: 1 / -1;">
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="shadow"></div>
+                <div class="shadow"></div>
+                <div class="shadow"></div>
+            </div>
+            <!-- Gallery items will be populated here -->
+        </div>
+    </main>
+
+    <script src="js/gallery.js"></script>
+</body>
+
+</html>

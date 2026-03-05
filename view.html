@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Visual Recipe - 상세 보기</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <header>
+        <nav class="glass-nav">
+            <a href="index.html" class="logo">🍳 VisualRecipe<span>AI</span></a>
+            <div class="nav-links">
+                <a href="index.html">레시피 생성</a>
+                <a href="gallery.html">레시피 갤러리</a>
+            </div>
+            <div class="theme-switcher">
+                <button class="theme-btn" data-theme="dark" title="다크 모드">🌙</button>
+                <button class="theme-btn" data-theme="light" title="라이트 모드">☀️</button>
+                <button class="theme-btn" data-theme="warm" title="웜톤 모드">🍂</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div id="recipeDetail" class="result-section glass-panel scale-in">
+            <div class="result-grid">
+                <div class="image-column">
+                    <div class="image-wrapper glass-image">
+                        <img id="recipeImage" src="" alt="레시피 이미지" />
+                    </div>
+                </div>
+                <div class="content-column">
+                    <h2 id="recipeTitle">불러오는 중...</h2>
+                    <div class="recipe-content custom-scrollbar" id="recipeSteps">
+                        <p>레시피 정보를 가져오고 있습니다.</p>
+                    </div>
+
+                    <div class="action-buttons fade-in delay-2">
+                        <button id="printBtn" class="action-btn">
+                            <span>🖨️ 인쇄하기</span>
+                        </button>
+                        <button id="promptBtn" class="action-btn">
+                            <span>📜 프롬프트 보기</span>
+                        </button>
+                    </div>
+
+                    <div class="prompt-info" style="margin-top: 2rem;">
+                        <a href="gallery.html" class="primary-btn"
+                            style="text-decoration: none; display: inline-block;">갤러리로 돌아가기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Image Preview Modal -->
+    <div id="imageModal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="imgFull">
+        <div id="modalCaption"></div>
+    </div>
+
+    <!-- Prompt Modal -->
+    <div id="promptModal" class="modal">
+        <div class="modal-card glass-panel">
+            <span class="prompt-modal-close">&times;</span>
+            <h3 style="margin-bottom: 1rem; color: var(--secondary-color);">🎨 생성 프롬프트</h3>
+            <div id="promptContent" class="prompt-text-box"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const recipeId = urlParams.get('id');
+
+            if (!recipeId) {
+                alert('잘못된 접근입니다.');
+                window.location.href = 'gallery.html';
+                return;
+            }
+
+            try {
+                const response = await fetch(`api/get_recipe_detail.php?id=${recipeId}`);
+                const res = await response.json();
+
+                if (!res.success) throw new Error(res.error);
+
+                const recipe = res.data;
+                document.title = `AI Visual Recipe - ${recipe.title}`;
+                document.getElementById('recipeTitle').textContent = recipe.title;
+                document.getElementById('recipeImage').src = recipe.image_url;
+
+                let text = recipe.recipe_text;
+                let formattedText = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+                formattedText = formattedText.replace(/\n/g, '<br>');
+                formattedText = formattedText.replace(/(\*|-)\s(.*)/g, '<li>$2</li>');
+
+                document.getElementById('recipeSteps').innerHTML = `<p>${formattedText}</p>`;
+
+                // Image Preview Logic
+                const imageModal = document.getElementById('imageModal');
+                const imgFull = document.getElementById('imgFull');
+                const recipeImage = document.getElementById('recipeImage');
+
+                recipeImage.onclick = function () {
+                    imageModal.style.display = "block";
+                    imgFull.src = this.src;
+                }
+
+                document.querySelector('.modal-close').onclick = function () {
+                    imageModal.style.display = "none";
+                }
+
+                // Prompt Modal Logic
+                const promptModal = document.getElementById('promptModal');
+                const promptBtn = document.getElementById('promptBtn');
+                const promptContent = document.getElementById('promptContent');
+
+                promptBtn.onclick = function () {
+                    promptContent.textContent = recipe.image_prompt;
+                    promptModal.style.display = "flex";
+                }
+
+                document.querySelector('.prompt-modal-close').onclick = function () {
+                    promptModal.style.display = "none";
+                }
+
+                // Print Logic
+                document.getElementById('printBtn').onclick = function () {
+                    window.print();
+                }
+
+                // Close modals on outside click
+                window.onclick = function (event) {
+                    if (event.target == imageModal) imageModal.style.display = "none";
+                    if (event.target == promptModal) promptModal.style.display = "none";
+                }
+
+            } catch (error) {
+                console.error(error);
+                alert('레시피를 불러오지 못했습니다.');
+                window.location.href = 'gallery.html';
+            }
+        });
+    </script>
+</body>
+
+</html>

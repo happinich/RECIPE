@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI가 찾아주는 시각적이고 맛있는 레시피, 그래픽 레코딩 스타일의 비주얼과 함께 즐기세요.">
+    <title>AI Visual Recipe - 생성</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="js/theme.js"></script>
+</head>
+
+<body>
+    <!-- Splash Modal -->
+    <div id="splashModal" class="splash-overlay">
+        <div class="splash-card glass-panel bounce-in">
+            <div class="splash-image-container">
+                <img src="images/splash.png" alt="Welcome to Visual Recipe AI" class="splash-img">
+            </div>
+            <div class="splash-content">
+                <h2>오늘 어떤 맛있는 이야기를 그려볼까요?</h2>
+                <p>AI가 당신의 상상을 비주얼 레시피로 만들어 드립니다.</p>
+                <button id="closeSplash" class="primary-btn splash-btn">시작하기 ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <header>
+        <nav class="glass-nav">
+            <a href="index.html" class="logo">🍳 VisualRecipe<span>AI</span></a>
+            <div class="nav-links">
+                <a href="index.html" class="active">레시피 생성</a>
+                <a href="gallery.html">레시피 갤러리</a>
+            </div>
+            <div class="theme-switcher">
+                <button class="theme-btn" data-theme="dark" title="다크 모드">🌙</button>
+                <button class="theme-btn" data-theme="light" title="라이트 모드">☀️</button>
+                <button class="theme-btn" data-theme="warm" title="웜톤 모드">🍂</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="hero-section">
+            <h1 class="bounce-in">어떤 요리를 만들고 싶으신가요?</h1>
+            <p class="fade-in">음식 이름을 입력하면 AI가 비주얼 스케치노트 레시피를 생성해 드립니다.</p>
+
+            <div class="search-box glass-panel fade-in delay-1">
+                <input type="text" id="foodInput" placeholder="예: 매콤달콤 떡볶이, 트러플 크림 파스타..." autocomplete="off">
+                <button id="generateBtn" class="primary-btn">
+                    <span class="btn-text">레시피 생성하기</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+            </div>
+
+            <div class="language-selector fade-in delay-1">
+                <span class="lang-label">이미지 내 텍스트 언어:</span>
+                <div class="radio-group">
+                    <input type="radio" id="langKo" name="imgLang" value="ko" checked>
+                    <label for="langKo">한글</label>
+                    <input type="radio" id="langEn" name="imgLang" value="en">
+                    <label for="langEn">영문</label>
+                </div>
+            </div>
+
+            <div class="recommendations fade-in delay-2">
+                <p class="tag-label">추천 메뉴: </p>
+                <div id="recipeTags" class="tag-container">
+                    <!-- Tags will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <div id="loadingState" class="loading-container hidden">
+            <div class="loader">
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="circle"></div>
+                <div class="shadow"></div>
+                <div class="shadow"></div>
+                <div class="shadow"></div>
+            </div>
+            <p id="loadingText" class="pulse-text">AI가 레시피를 구상하고 있습니다...</p>
+            <div class="trivia-box fade-in">
+                <span class="trivia-icon">💡</span>
+                <p id="triviaText">요리 상식: 소금을 넣으면 물이 더 빨리 끓을까요?</p>
+            </div>
+        </div>
+
+        <div id="resultSection" class="result-section hidden glass-panel scale-in">
+            <div class="result-grid">
+                <div class="image-column">
+                    <div class="image-wrapper glass-image">
+                        <img id="recipeImage" src="" alt="생성된 비주얼 레시피" />
+                    </div>
+                </div>
+                <div class="content-column">
+                    <h2 id="recipeTitle">레시피 제목</h2>
+                    <div class="recipe-content custom-scrollbar" id="recipeSteps">
+                        <!-- Recipe text will go here -->
+                    </div>
+                    <!-- Hidden field to show prompt logic if needed -->
+                    <div class="prompt-info">
+                        <small>Generated with: Gemini 3 Flash Preview & Nano Banana Pro</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

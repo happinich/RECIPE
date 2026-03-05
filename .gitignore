@@ -1,0 +1,12 @@
+# Security & Credentials
+api/config.php
+AWS.txt
+*.pem
+
+# Uploaded Media
+images/recipe_*.jpg
+images/recipe_*.png
+
+# OS generated files
+.DS_Store
+.gemini/
